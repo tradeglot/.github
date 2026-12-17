@@ -2,15 +2,29 @@
 
 # TradeGlot
 
-**One trading language for indicators, strategies and automated trading programs.**
+**One place to connect your trading accounts, your code and your AI tools, built on the Glot trading language.**
 
-The Glot language brings the bar-by-bar model of Pine Script and the event-driven model of MQL5 and MQL4 together in one deterministic, AI-friendly language, built in the open.
+Your money and your trades stay at the exchange or broker you choose. TradeGlot connects to them, checks every AI action against the limits you set, and gives you Glot: one deterministic, AI-friendly language for indicators, strategies and automated trading programs, with converters from Pine Script and MQL.
 
-[Website](https://tradeglot.com) · [Language spec](https://github.com/tradeglot/glot-spec) · [Standards](https://github.com/tradeglot/tgs) · [Examples](https://github.com/tradeglot/glot-examples)
+[Website](https://tradeglot.com) · [Docs](https://tradeglot.com/docs/) · [Glot Studio (Beta)](https://studio-preview.tradeglot.com/) · [Language reference](https://tradeglot.com/docs/reference/) · [Standards](https://github.com/tradeglot/tgs) · [Examples](https://github.com/tradeglot/glot-examples)
 
 </div>
 
-> **Status: in development.** The Glot language is at draft 0.3 and no implementation is publicly released yet. Everything in these repositories is a draft and may change before 1.0. We publish early so you can read, comment and propose changes.
+> **Status: in development.** Glot Studio is open on the web as a free public beta, and AI apps can already use the Glot code tools over MCP. Account connections, the phone app and AI access levels are being built. The Glot language is at draft 0.3, and everything in these repositories may change before 1.0.
+
+## How it fits together
+
+| Layer | What it is | Where it lives |
+| --- | --- | --- |
+| **Glot language** (tool layer) | Language spec, compiler and engine, Glot Studio, Pine Script and MQL converters, honest backtests | Open spec, formats and standards here; the engine is closed |
+| **TradeGlot platform** | Web and phone apps, TradeGlot ID sign-in, the MCP hub, the risk gate that checks every AI action, journal and assistant | Hosted by TradeGlot |
+| **Partners** | Exchanges and brokers that hold money and fill orders, AI and data providers, copy-trading platforms | At each partner, connected through the open [partner standard (TGS-6)](https://github.com/tradeglot/tgs/tree/main/standards/tgs-06-api) |
+
+## Try it today
+
+- **Glot Studio (Beta):** paste Pine Script v4 to v6, convert it, edit it with AI and backtest it in the browser at [studio-preview.tradeglot.com](https://studio-preview.tradeglot.com/).
+- **Glot tools in your AI app:** connect Claude, ChatGPT, Cursor or another MCP client to `https://mcp.tradeglot.com/mcp` (sign in with TradeGlot ID) to check, convert and test Glot code. Setup: [glot-mcp](https://github.com/tradeglot/glot-mcp).
+- **Charts:** `npm install @tradeglotnpm/charts` for the [Glot Charts](https://github.com/tradeglot/glot-charts) web library (preview).
 
 ## Why the Glot language
 
@@ -19,7 +33,7 @@ The Glot language brings the bar-by-bar model of Pine Script and the event-drive
 - **One strategy, every broker.** Risk-based position size and distance-based stop loss and take profit.
 - **Easy for people and AI.** Few keywords, explicit types, and an error code with a suggested fix for every error.
 - **Honest backtests.** In-sample and out-of-sample results always travel together, trials are counted and costs are stated.
-- **Comes from code you already have.** Conversion tables from Pine Script v4 to v6, MQL5 and MQL4.
+- **Comes from code you already have.** Converters from Pine Script v4 to v6, MQL5 and MQL4.
 
 ```glot
 glot 0.3
@@ -38,30 +52,32 @@ plot(ta.ema(close, slow), "Slow")
 | Area | Repository | What it is | Status |
 | --- | --- | --- | --- |
 | Language and standards | [glot-spec](https://github.com/tradeglot/glot-spec) | The language specification, grammar, standard library and conversion tables | Draft 0.3 |
-| | [tgs](https://github.com/tradeglot/tgs) | TradeGlot Standards (TGS): numbered standards with conformance suites | Drafts |
+| | [tgs](https://github.com/tradeglot/tgs) | TradeGlot Standards (TGS): language, packages, data, partner API and events, AI access, signals, with conformance suites | Drafts |
 | Formats and protocols | [glot-engine-protocol](https://github.com/tradeglot/glot-engine-protocol) | JSON-RPC protocol between front ends and the Glot engine, TypeScript client | Draft 0.1 |
 | | [glot-report-schema](https://github.com/tradeglot/glot-report-schema) | Backtest report format (glot-report) and validator | Draft 0.1 |
 | | [glot-candle-format](https://github.com/tradeglot/glot-candle-format) | Market bars and ticks: Parquet, exact prices, hashed manifest, Python library | Draft 0.1 |
-| Building blocks | [glot-charts](https://github.com/tradeglot/glot-charts) | Financial chart library for the web | Preview 0.1 |
+| Building blocks | [glot-charts](https://github.com/tradeglot/glot-charts) | Financial chart library for the web, on npm | Preview 0.2 |
 | | [glot-extension-api](https://github.com/tradeglot/glot-extension-api) | Manifest, permissions and types for Glot Studio extensions | Draft 0.1 |
 | | [glot-extension-samples](https://github.com/tradeglot/glot-extension-samples) | One sample extension per extension point | Draft |
-| AI and learning | [glot-mcp](https://github.com/tradeglot/glot-mcp) | MCP server interface so AI assistants can check, convert and backtest Glot code | In development |
+| AI and learning | [glot-mcp](https://github.com/tradeglot/glot-mcp) | MCP tools so AI assistants can check, convert, test and backtest Glot code | Hosted beta |
 | | [glot-skills](https://github.com/tradeglot/glot-skills) | Agent Skills that teach AI assistants to write Glot | In development |
 | | [glot-examples](https://github.com/tradeglot/glot-examples) | Sample indicators and strategies | In development |
-| | [vscode-glot](https://github.com/tradeglot/vscode-glot) | VS Code extension: highlighting and language server | Planned |
+| | [vscode-glot](https://github.com/tradeglot/vscode-glot) | VS Code extension: highlighting and language server | Preview |
 
-**Where to start:** read the [language spec](https://github.com/tradeglot/glot-spec), browse the [examples](https://github.com/tradeglot/glot-examples), then open an issue or a proposal on the repository it concerns.
+**Where to start:** try [Glot Studio](https://studio-preview.tradeglot.com/), read the [docs](https://tradeglot.com/docs/) and the [language reference](https://tradeglot.com/docs/reference/), browse the [examples](https://github.com/tradeglot/glot-examples), then open an issue or a proposal on the repository it concerns. Partners start with [How a partner integrates](https://tradeglot.com/docs/partners/partner-integration-standard/).
 
-## What we will not build
+## Rules we keep
 
-- **No AI trading on its own.** AI tools can check, explain, convert and backtest code; they never place a real-money order, and a language model is never in the real-time decision loop.
-- **Not a broker.** TradeGlot is a technology provider: it holds no customer funds, and real orders go through a licensed broker.
+- **AI acts only within the level you grant.** Per account you choose Read, Draft, Approve each order, or a signed mandate with hard limits ([access levels](https://tradeglot.com/docs/partners/ai-access-levels/)). TradeGlot checks every request outside the AI model; no level can withdraw or move money, and a language model is never in the tick-by-tick decision loop. Higher levels run on paper today; real money will be switched on country by country after legal review.
+- **Not a broker.** TradeGlot is a technology provider: it holds no customer funds and matches no orders. Real orders go through a licensed broker or exchange, shown with its license on every order.
+- **No copy trading inside TradeGlot.** Copy trading, paid signals and rankings stay at copy-trading partners.
+- **Revenue never follows your trading.** No commissions per lot or per trade, no share of profit or loss.
 - **No profit promises.** A backtest describes the past on the data it was given.
 
 ## Contribute
 
-Issues and pull requests are welcome on every repository. Language changes start as issues and, when needed, RFCs in [glot-spec](https://github.com/tradeglot/glot-spec/tree/main/rfcs). Contributions need a signed Contributor License Agreement; each repository's `CONTRIBUTING.md` explains how.
+Issues and pull requests are welcome on every repository. Language changes start as issues and, when needed, RFCs in [glot-spec](https://github.com/tradeglot/glot-spec/tree/main/rfcs); standards changes start as proposals in [tgs](https://github.com/tradeglot/tgs/tree/main/proposals). Contributions need a signed Contributor License Agreement; each repository's `CONTRIBUTING.md` explains how.
 
 Specifications are licensed under CC BY 4.0, code under Apache 2.0 or MIT; see each repository. "Glot" and "TradeGlot" are trademarks of TradeGlot. TradingView and Pine Script are trademarks of TradingView, Inc.; MetaTrader, MQL4 and MQL5 are trademarks of MetaQuotes Ltd.; TradeGlot is not affiliated with them.
 
-<sub>Trading involves risk of loss. Nothing here is investment advice, and past or simulated results do not guarantee future results.</sub>
+<sub>Trading involves a high risk of losing money. Nothing here is investment advice, and past or simulated results do not guarantee future results.</sub>
