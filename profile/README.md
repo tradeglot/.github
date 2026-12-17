@@ -23,7 +23,7 @@ Your money and your trades stay at the exchange or broker you choose. TradeGlot 
 ## Try it today
 
 - **Glot Studio (Beta):** paste Pine Script v4 to v6, convert it, edit it with AI and backtest it in the browser at [studio-preview.tradeglot.com](https://studio-preview.tradeglot.com/).
-- **Glot tools in your AI app:** connect Claude, ChatGPT, Cursor or another MCP client to `https://mcp.tradeglot.com/mcp` (sign in with TradeGlot ID) to check, convert and test Glot code. Setup: [glot-mcp](https://github.com/tradeglot/glot-mcp).
+- **Glot tools in your AI app:** connect Claude, ChatGPT, Cursor or another MCP client to `https://mcp.tradeglot.com/mcp` (sign in with TradeGlot ID) to check, convert and test Glot code. Setup: [mcp-hub](https://github.com/tradeglot/mcp-hub).
 - **Charts:** `npm install @tradeglotnpm/charts` for the [Glot Charts](https://github.com/tradeglot/glot-charts) web library (preview).
 
 ## Why the Glot language
@@ -60,6 +60,7 @@ plot(ta.ema(close, slow), "Slow")
 | | [glot-extension-api](https://github.com/tradeglot/glot-extension-api) | Manifest, permissions and types for Glot Studio extensions | Draft 0.1 |
 | | [glot-extension-samples](https://github.com/tradeglot/glot-extension-samples) | One sample extension per extension point | Draft |
 | AI and learning | [glot-mcp](https://github.com/tradeglot/glot-mcp) | MCP tools so AI assistants can check, convert, test and backtest Glot code | Hosted beta |
+|  | [mcp-hub](https://github.com/tradeglot/mcp-hub) | The hosted TradeGlot MCP server: setup, tools and boundary | Hosted beta |
 | | [glot-skills](https://github.com/tradeglot/glot-skills) | Agent Skills that teach AI assistants to write Glot | In development |
 | | [glot-examples](https://github.com/tradeglot/glot-examples) | Sample indicators and strategies | In development |
 | | [vscode-glot](https://github.com/tradeglot/vscode-glot) | VS Code extension: highlighting and language server | Preview |
