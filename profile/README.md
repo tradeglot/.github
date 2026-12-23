@@ -70,8 +70,8 @@ plot(ta.ema(close, slow), "Slow")
 | Building blocks | [glot-studio](https://github.com/tradeglot/glot-studio) | Glot Studio, the web IDE: editor, charts, backtests and AI. The engine is closed and not included | Beta |
 | | [glot-sdk](https://github.com/tradeglot/glot-sdk) | TypeScript, Python and Go SDKs: code tools, reference prices, risk checks, read-only account data | Beta 0.1 |
 | | [glot-charts](https://github.com/tradeglot/glot-charts) | Financial chart library for the web, on npm | Preview 0.2 |
-| | [glot-extension-api](https://github.com/tradeglot/glot-extension-api) | Manifest, permissions and types for Glot Studio extensions | Draft 0.1 |
-| | [glot-extension-samples](https://github.com/tradeglot/glot-extension-samples) | One sample extension per extension point | Draft |
+| | [glot-extension-api](https://github.com/tradeglot/glot-extension-api) | Manifest, permissions and types for Glot Studio extensions | **1.0** |
+| | [glot-extension-samples](https://github.com/tradeglot/glot-extension-samples) | Eight sample extensions covering every extension point and permission | **1.0** |
 | AI and learning | [glot-mcp](https://github.com/tradeglot/glot-mcp) | MCP tools so AI assistants can check, convert, test and backtest Glot code | Hosted beta |
 | | [mcp-hub](https://github.com/tradeglot/mcp-hub) | The hosted TradeGlot MCP server: setup, tools and boundary | Hosted beta |
 | | [glot-skills](https://github.com/tradeglot/glot-skills) | Agent Skills that teach AI assistants to write Glot, size positions and check a strategy | In development |
